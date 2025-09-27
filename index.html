@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bono +35% - Baireslots</title>
+  <meta name="description" content="Reclamá tu bono de bienvenida +35%. Atención personalizada por WhatsApp en Baireslots.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Orbitron', sans-serif;
+      background: linear-gradient(to bottom, #000, #1a1a1a);
+      color: white;
+      text-align: center;
+    }
+    .hero {
+      padding: 20px;
+      background: url('https://images.unsplash.com/photo-1605902711622-cfb43c44367f?q=80&w=1200') center/cover no-repeat;
+      height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    h1 {
+      font-size: 2.5rem;
+      text-shadow: 2px 2px 4px #000;
+      opacity: 0;
+      animation: fadeInUp 2s forwards;
+    }
+    .btn {
+      background: #FFD700;
+      color: black;
+      padding: 15px 30px;
+      border-radius: 8px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      text-decoration: none;
+      animation: pulse 1.5s infinite;
+      opacity: 0;
+      animation: fadeInUp 2s forwards 1s;
+      transition: transform 0.3s;
+    }
+    .btn:hover {
+      transform: scale(1.1);
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    @keyframes fadeInUp {
+      from { transform: translateY(40px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.8);
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      background: #222;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 90%;
+      position: relative;
+    }
+    .close-modal {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      background: transparent;
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+    .whatsapp-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #25D366;
+      border-radius: 50%;
+      padding: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      z-index: 50;
+    }
+    .whatsapp-float img {
+      width: 50px;
+      height: 50px;
+    }
+  </style>
+
+  <!-- Meta Pixel -->
+  <script>
+    !function(f,b,e,v,n,t,s){
+      if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];
+      t=b.createElement(e);t.async=!0;t.src=v;
+      s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)
+    }(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1804654787136659');
+    fbq('track', 'PageView');
+  </script>
+</head>
+<body>
+
+<div class="hero">
+  <h1>🔥 Reclama tu +35% de Bienvenida 🔥</h1>
+  <a id="whatsappBtn" class="btn">Enviar mensaje</a>
+</div>
+
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <button class="close-modal" onclick="document.getElementById('modal').style.display='none'">✖</button>
+    <h2>¡Listo para reclamar tu bono!</h2>
+    <p>Te redirigiremos a WhatsApp en unos segundos...</p>
+  </div>
+</div>
+
+<a href="https://wa.me/542236701866?text=Quiero%20reclamar%20mi%20bono%20+35%25" target="_blank" class="whatsapp-float">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+</a>
+
+<script>
+  // Botón WhatsApp con modal
+  document.getElementById('whatsappBtn').addEventListener('click', function(){
+    document.getElementById('modal').style.display = 'flex';
+    setTimeout(() => {
+      fbq('track', 'Contact');
+      window.location.href = "https://wa.me/542236701866?text=Quiero%20reclamar%20mi%20bono%20+35%25";
+    }, 3000);
+  });
+</script>
+
+</body>
+</html>
